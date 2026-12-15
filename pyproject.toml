@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multimodal-skin-lesion-ai"
+version = "0.1.0"
+description = "Leakage-aware multimodal HAM10000 skin-lesion classification research prototype"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "Pillow>=10.0",
+  "scikit-learn>=1.4",
+  "PyYAML>=6.0",
+  "torch>=2.3",
+  "torchvision>=0.18",
+  "matplotlib>=3.8",
+  "seaborn>=0.13",
+  "streamlit>=1.36",
+  "tqdm>=4.66",
+  "joblib>=1.3",
+  "python-docx>=1.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+skin-audit = "skin_lesion_ai.cli:audit_main"
+skin-split = "skin_lesion_ai.cli:split_main"
+skin-train = "skin_lesion_ai.cli:train_main"
+skin-evaluate = "skin_lesion_ai.cli:evaluate_main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

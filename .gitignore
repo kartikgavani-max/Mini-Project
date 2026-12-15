@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+
+# Data and model artifacts
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+artifacts/checkpoints/*
+!artifacts/checkpoints/.gitkeep
+artifacts/predictions/*
+!artifacts/predictions/.gitkeep
+artifacts/figures/*
+!artifacts/figures/.gitkeep
+artifacts/logs/*
+!artifacts/logs/.gitkeep
+
+# Local configuration and notebooks
+.env
+*.ipynb_checkpoints/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+

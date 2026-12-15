@@ -1,0 +1,53 @@
+project:
+  name: multimodal_skin_lesion_smoke_test
+  seed: 42
+
+paths:
+  raw_dir: data/raw/synthetic_ham10000
+  metadata_csv: data/raw/synthetic_ham10000/HAM10000_metadata.csv
+  processed_dir: data/processed/smoke
+  splits_dir: data/processed/smoke/splits
+  checkpoints_dir: artifacts/checkpoints/smoke
+  predictions_dir: artifacts/predictions/smoke
+  figures_dir: artifacts/figures/smoke
+  logs_dir: artifacts/logs/smoke
+
+data:
+  image_extensions: [".jpg", ".jpeg", ".png"]
+  target_column: dx
+  group_column: lesion_id
+  id_column: image_id
+  metadata_columns: [age, sex, localization]
+  classes: [akiec, bcc, bkl, df, mel, nv, vasc]
+  split:
+    train: 0.70
+    validation: 0.15
+    test: 0.15
+
+model:
+  image_size: 64
+  backbone: efficientnet_b0
+  pretrained: false
+  metadata_hidden: [16, 8]
+  fusion_hidden: 16
+  dropout: 0.10
+
+training:
+  batch_size: 8
+  epochs: 1
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  num_workers: 0
+  early_stopping_patience: 2
+  loss: cross_entropy
+  class_weighting: none
+  amp: false
+
+missingness:
+  metadata_mask_probability: 0.0
+  include_missing_indicators: true
+
+evaluation:
+  primary_metric: macro_f1
+  save_predictions: true
+

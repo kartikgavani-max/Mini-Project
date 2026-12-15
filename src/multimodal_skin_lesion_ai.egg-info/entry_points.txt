@@ -1,0 +1,5 @@
+[console_scripts]
+skin-audit = skin_lesion_ai.cli:audit_main
+skin-evaluate = skin_lesion_ai.cli:evaluate_main
+skin-split = skin_lesion_ai.cli:split_main
+skin-train = skin_lesion_ai.cli:train_main
